@@ -1,0 +1,19 @@
+[package]
+name = "maiko-sim"
+version = "0.1.0"
+edition = "2024"
+description = "Particle swarm simulation for stress-testing Maiko"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+maiko = { version="0.2.6", path = "../maiko/maiko", features = ["monitoring"] }
+tokio = { version = "1", features = ["full"] }
+rand = "0.8"
+eyre = "0.6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bin]]
+name = "swarm"
+path = "src/main.rs"
